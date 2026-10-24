@@ -173,7 +173,8 @@ function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [isAddressHovered, setIsAddressHovered] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [lang, setLang] = useState('de');
+  // English is the primary site language. Visitors can switch to German at any time.
+  const [lang, setLang] = useState(() => localStorage.getItem('language') || 'en');
   const [isScrolled, setIsScrolled] = useState(false);
 
   const translations = {
@@ -188,7 +189,123 @@ function App() {
       heroTitle: "Excellence in Precision Machining & Fabrication",
       heroDesc: "Specializing in precision machining of bar, forging, casting, press components, and sheet metal parts. Delivering uncompromised quality through state-of-the-art technology.",
       discover: "Discover Our Heritage",
-      download: "Download Brochure"
+      download: "Download Brochure",
+      // Stats Banner
+      yearsOfExcellence: "Years of Excellence",
+      skilledEmployees: "Skilled Employees",
+      projectsCompleted: "Projects Completed",
+      satisfiedCustomers: "Satisfied Customers",
+      // About Section
+      aboutTitle: "About Us",
+      est: "EST. 2011",
+      aboutSubheading: "Excellence in Precision Machining & Fabrication",
+      aboutDesc: "Specializing in precision machining of bar, forging, casting, press components, and sheet metal parts. Delivering uncompromised quality through state-of-the-art technology.",
+      foundedBy: "Founded by",
+      foundedByDesc: ", D.K. Techno Industries has grown into a trusted name in precision engineering.",
+      // Strength Section
+      strengthTitle: "Strength",
+      strengthSubtitle: "Comprehensive manufacturing processes equipped with advanced machinery to meet exact client specifications.",
+      machiningFab: "Machining & Fabrication",
+      specializedProcesses: "Specialized Processes & Support",
+      comprehensiveManufacturing: "Comprehensive Manufacturing",
+      strengthItem1: "Manufacturing Business Processes",
+      strengthItem2: "Machined Components",
+      strengthItem3: "Bar, Forging, Casting & Press Components",
+      strengthItem4: "Sheet Metal Parts & Fabricated Assemblies",
+      strengthItem5: "Welding Assembly, Traub, Drill & Cutting Processes",
+      strengthItem6: "CMM Inspection & NABL Calibration Labs",
+      strengthItem7: "Material Test & Mill TC Reporting",
+      // Products Section
+      productsTitle: "Our Products & Services",
+      productsSubtitle: "Comprehensive machinery strength and precision-engineered products.",
+      machineryStrength: "Machinery Strength",
+      featuredProducts: "Featured Products",
+      swipeToExplore: "Swipe to explore",
+      // Machinery items
+      vmc45Name: "VMC 4th & 5th Axis",
+      vmc45Desc: "Equipped with high-precision 4th and 5th axis rotary tables for complex multi-sided machining of aerospace, automotive, and medical components.",
+      cncTurningName: "CNC Turning",
+      cncTurningDesc: "High-speed precision CNC turning centers capable of maintaining tolerances up to 5 microns for critical shafts and bushings.",
+      cnc5Name: "CNC 5th Axis",
+      cnc5Desc: "Advanced 5-axis CNC machining centers for producing complex geometries, contoured surfaces, and undercuts in a single setup.",
+      m1trName: "M1TR Machine",
+      m1trDesc: "Versatile tool-room milling machines for specialized prototype development, fixture manufacturing, and precision secondary operations.",
+      centerlessName: "Centerless Grinding",
+      centerlessDesc: "Specialized grinding services for high-volume cylindrical components, ensuring perfect roundness and superior surface finishes.",
+      bandSawName: "Automatic Band Saw Machine",
+      bandSawDesc: "Fully automatic band saw cutting machines for precise, rapid, and consistent sizing of raw material stock with minimal material waste.",
+      co2Name: "CO2 Welding",
+      co2Desc: "Industrial-grade CO2 (MIG) welding stations ensuring strong, deep-penetrating, and clean welds for heavy structural fabrication and intricate assembly work.",
+      // Featured Products
+      precisionMachinedName: "Precision Machined Components",
+      precisionMachinedDesc: "Custom CNC machined parts crafted to exact dimensional tolerances for critical engineering applications.",
+      customForgedName: "Custom Forged Parts",
+      customForgedDesc: "High-strength forged metal components designed to withstand intense mechanical stress.",
+      fabricatedAssembliesName: "Fabricated Assemblies",
+      fabricatedAssembliesDesc: "Complete structural assemblies fabricated and welded to precise blueprint specifications.",
+      sheetMetalPressingsName: "Sheet Metal Pressings",
+      sheetMetalPressingsDesc: "Precision-pressed sheet metal components made to meet exact dimensional and functional requirements.",
+      heavyDutyBracketsName: "Heavy Duty Brackets",
+      heavyDutyBracketsDesc: "Durable and reliable brackets engineered for heavy industrial machinery.",
+      hydraulicFittingsName: "Hydraulic Fittings",
+      hydraulicFittingsDesc: "Leak-proof custom hydraulic fittings manufactured with exacting thread tolerances.",
+      castMachineBasesName: "Cast Machine Bases",
+      castMachineBasesDesc: "Solid cast foundations providing stability and vibration damping for large equipment.",
+      weldedStructuresName: "Welded Structures",
+      weldedStructuresDesc: "Complex multi-piece welded structures for robust industrial load-bearing applications.",
+      customSolutionsName: "Custom Solutions",
+      customSolutionsDesc: "Bespoke products engineered and manufactured entirely based on specific customer requirements and blueprints.",
+      // Quality Section
+      qualityTitle: "Quality Management Principles",
+      qualitySubtitle: "Our operations are guided by a strict adherence to fundamental quality management principles, ensuring consistency and excellence in every component we deliver.",
+      customerFocus: "Customer Focus",
+      leadership: "Leadership",
+      involvementOfPeople: "Involvement of People",
+      processApproach: "Process Approach",
+      systematicApproach: "Systematic Approach to Management",
+      continualImprovements: "Continual Improvements",
+      factualApproach: "Factual Approach to Decision Making",
+      mutuallyBeneficial: "Mutually Beneficial Relationship",
+      measuringInstrument: "Use of Required Measuring Instrument",
+      // Clients Section
+      ourCustomers: "OUR CUSTOMERS",
+      clientsSubtitle: "From startups to global enterprises, we are proud to serve customers who trust us for quality, reliability, and innovation. Together, we build partnerships that drive growth and success.",
+      swipeToViewMore: "Swipe to view more",
+      // Testimonials Section
+      testimonialsTitle: "Client Testimonials",
+      testimonialsSubtitle: "What our partners say about our precision and commitment.",
+      testimonial1: "D.K. Techno Industries has consistently delivered high-precision components that meet our rigorous standards. Their attention to detail is unmatched.",
+      testimonial2: "Reliable partner for complex fabrication. Their ability to handle difficult geometries and maintain tight tolerances is impressive.",
+      testimonial3: "Exceptional quality management and professional communication. They feel like an extension of our own manufacturing team.",
+      // Contact Section
+      connectWithUs: "Connect With Us",
+      contactHeading: "Let's Build the",
+      contactHeadingAccent: "Future",
+      contactHeadingEnd: "Together.",
+      contactDesc: "Ready to take your manufacturing to the next level? Our engineering team is standing by to discuss your precision requirements and provide a custom quote.",
+      inquiryForm: "Inquiry Form",
+      nameLabel: "Name",
+      namePlaceholder: "Your Name",
+      contactNoLabel: "Contact no.",
+      contactNoPlaceholder: "Contact No.",
+      emailLabel: "Email",
+      emailPlaceholder: "Email Address",
+      messageLabel: "Message",
+      messagePlaceholder: "How can we help you?",
+      privacyNote: "By clicking submit, you agree to our privacy policy and terms.",
+      successMsg: "Thank you! Your message has been sent successfully.",
+      errorMsg: "Oops! Something went wrong.",
+      submitBtn: "Submit Inquiry",
+      sendingBtn: "Sending...",
+      // Footer
+      footerDesc: "Pioneers in the field of development and manufacturing of precision engineering components.",
+      quickLinks: "Quick Links",
+      getInTouch: "Get In Touch",
+      businessStrength: "Business & Strength",
+      equipment: "Equipment",
+      workingHours: "Mon to Sat 09:00 to 18:00",
+      address: "95/1 Ekant Plaza, Landge Nagar, Bhosari, Pune - 411039. Maharashtra (INDIA).",
+      copyright: "D.K. Techno Industries. All rights reserved."
     },
     de: {
       home: "Startseite",
@@ -201,7 +318,123 @@ function App() {
       heroTitle: "Exzellenz in Präzisionsfertigung & Bearbeitung",
       heroDesc: "Spezialisiert auf Präzisionsbearbeitung von Stangen-, Schmiede-, Guss-, Stanzteilen und Blechkomponenten. Wir liefern kompromisslose Qualität durch modernste Technologie.",
       discover: "Entdecken Sie unsere Geschichte",
-      download: "Broschüre herunterladen"
+      download: "Broschüre herunterladen",
+      // Stats Banner
+      yearsOfExcellence: "Jahre Erfahrung",
+      skilledEmployees: "Qualifizierte Mitarbeiter",
+      projectsCompleted: "Abgeschlossene Projekte",
+      satisfiedCustomers: "Zufriedene Kunden",
+      // About Section
+      aboutTitle: "Über uns",
+      est: "GEGR. 2011",
+      aboutSubheading: "Exzellenz in Präzisionsfertigung & Bearbeitung",
+      aboutDesc: "Spezialisiert auf Präzisionsbearbeitung von Stangen-, Schmiede-, Guss-, Stanzteilen und Blechkomponenten. Wir liefern kompromisslose Qualität durch modernste Technologie.",
+      foundedBy: "Gegründet von",
+      foundedByDesc: ", hat sich D.K. Techno Industries zu einem vertrauenswürdigen Namen in der Präzisionstechnik entwickelt.",
+      // Strength Section
+      strengthTitle: "Unsere Stärken",
+      strengthSubtitle: "Umfassende Fertigungsprozesse mit fortschrittlichen Maschinen, um exakte Kundenspezifikationen zu erfüllen.",
+      machiningFab: "Bearbeitung & Fertigung",
+      specializedProcesses: "Spezialisierte Prozesse & Support",
+      comprehensiveManufacturing: "Umfassende Fertigung",
+      strengthItem1: "Fertigungsgeschäftsprozesse",
+      strengthItem2: "Bearbeitete Komponenten",
+      strengthItem3: "Stangen-, Schmiede-, Guss- & Presskomponenten",
+      strengthItem4: "Blechteile & gefertigte Baugruppen",
+      strengthItem5: "Schweißmontage, Drehautomaten, Bohr- & Schneidprozesse",
+      strengthItem6: "KMM-Inspektion & NABL-Kalibrierlabore",
+      strengthItem7: "Materialprüfung & Werk-TC-Berichterstattung",
+      // Products Section
+      productsTitle: "Unsere Produkte & Dienstleistungen",
+      productsSubtitle: "Umfassende Maschinenstärke und präzisionsgefertigte Produkte.",
+      machineryStrength: "Maschinenstärke",
+      featuredProducts: "Ausgewählte Produkte",
+      swipeToExplore: "Wischen zum Erkunden",
+      // Machinery items
+      vmc45Name: "VMC 4. & 5. Achse",
+      vmc45Desc: "Ausgestattet mit hochpräzisen 4. und 5. Achsen-Rundtischen für komplexe mehrseitige Bearbeitung von Luft- und Raumfahrt-, Automobil- und Medizinkomponenten.",
+      cncTurningName: "CNC-Drehen",
+      cncTurningDesc: "Hochgeschwindigkeits-CNC-Drehzentren mit Toleranzen bis zu 5 Mikrometer für kritische Wellen und Buchsen.",
+      cnc5Name: "CNC 5. Achse",
+      cnc5Desc: "Fortschrittliche 5-Achsen-CNC-Bearbeitungszentren für komplexe Geometrien, konturierte Oberflächen und Hinterschneidungen in einer einzigen Aufspannung.",
+      m1trName: "M1TR-Maschine",
+      m1trDesc: "Vielseitige Werkzeugmaschinen für spezialisierte Prototypenentwicklung, Vorrichtungsfertigung und Präzisions-Sekundäroperationen.",
+      centerlessName: "Spitzenlos-Schleifen",
+      centerlessDesc: "Spezialisierte Schleifservices für Großserienproduktion zylindrischer Komponenten mit perfekter Rundheit und überlegener Oberflächengüte.",
+      bandSawName: "Automatische Bandsägemaschine",
+      bandSawDesc: "Vollautomatische Bandsäge-Schneidmaschinen für präzises, schnelles und gleichmäßiges Zuschneiden von Rohmaterial mit minimalem Materialverlust.",
+      co2Name: "CO2-Schweißen",
+      co2Desc: "Industrielle CO2 (MIG)-Schweißstationen für starke, tiefgreifende und saubere Schweißnähte für schwere Strukturfertigung und komplexe Montagearbeiten.",
+      // Featured Products
+      precisionMachinedName: "Präzisions-Maschinenteile",
+      precisionMachinedDesc: "Kundenspezifische CNC-gefertigte Teile mit exakten Maßtoleranzen für kritische technische Anwendungen.",
+      customForgedName: "Kundenspezifische Schmiedeteile",
+      customForgedDesc: "Hochfeste geschmiedete Metallkomponenten für extreme mechanische Belastungen.",
+      fabricatedAssembliesName: "Gefertigte Baugruppen",
+      fabricatedAssembliesDesc: "Komplette Strukturbaugruppen, gefertigt und geschweißt nach präzisen Zeichnungsspezifikationen.",
+      sheetMetalPressingsName: "Blechpressteile",
+      sheetMetalPressingsDesc: "Präzise gepresste Blechkomponenten, gefertigt nach exakten Maß- und Funktionsanforderungen.",
+      heavyDutyBracketsName: "Schwerlast-Halterungen",
+      heavyDutyBracketsDesc: "Langlebige und zuverlässige Halterungen für schwere Industriemaschinen.",
+      hydraulicFittingsName: "Hydraulik-Armaturen",
+      hydraulicFittingsDesc: "Leckfreie kundenspezifische Hydraulik-Armaturen mit exakten Gewindetoleranzen.",
+      castMachineBasesName: "Guss-Maschinengestelle",
+      castMachineBasesDesc: "Solide Gussfundamente für Stabilität und Vibrationsdämpfung bei Großgeräten.",
+      weldedStructuresName: "Geschweißte Konstruktionen",
+      weldedStructuresDesc: "Komplexe mehrteilige Schweißkonstruktionen für robuste industrielle Lastanwendungen.",
+      customSolutionsName: "Kundenspezifische Lösungen",
+      customSolutionsDesc: "Maßgeschneiderte Produkte, entwickelt und gefertigt nach spezifischen Kundenanforderungen und Zeichnungen.",
+      // Quality Section
+      qualityTitle: "Qualitätsmanagement-Grundsätze",
+      qualitySubtitle: "Unsere Abläufe werden von einer strikten Einhaltung grundlegender Qualitätsmanagement-Grundsätze geleitet, die Konsistenz und Exzellenz in jeder gelieferten Komponente gewährleisten.",
+      customerFocus: "Kundenorientierung",
+      leadership: "Führung",
+      involvementOfPeople: "Einbeziehung der Mitarbeiter",
+      processApproach: "Prozessorientierter Ansatz",
+      systematicApproach: "Systematischer Managementansatz",
+      continualImprovements: "Kontinuierliche Verbesserung",
+      factualApproach: "Faktenbasierte Entscheidungsfindung",
+      mutuallyBeneficial: "Gegenseitig vorteilhafte Beziehungen",
+      measuringInstrument: "Einsatz erforderlicher Messinstrumente",
+      // Clients Section
+      ourCustomers: "UNSERE KUNDEN",
+      clientsSubtitle: "Von Start-ups bis zu globalen Unternehmen – wir sind stolz darauf, Kunden zu bedienen, die uns für Qualität, Zuverlässigkeit und Innovation vertrauen. Gemeinsam bauen wir Partnerschaften, die Wachstum und Erfolg vorantreiben.",
+      swipeToViewMore: "Wischen für mehr",
+      // Testimonials Section
+      testimonialsTitle: "Kundenstimmen",
+      testimonialsSubtitle: "Was unsere Partner über unsere Präzision und unser Engagement sagen.",
+      testimonial1: "D.K. Techno Industries hat durchweg hochpräzise Komponenten geliefert, die unseren strengen Standards entsprechen. Ihre Liebe zum Detail ist unübertroffen.",
+      testimonial2: "Zuverlässiger Partner für komplexe Fertigung. Ihre Fähigkeit, schwierige Geometrien zu handhaben und enge Toleranzen einzuhalten, ist beeindruckend.",
+      testimonial3: "Außergewöhnliches Qualitätsmanagement und professionelle Kommunikation. Sie fühlen sich wie eine Erweiterung unseres eigenen Fertigungsteams an.",
+      // Contact Section
+      connectWithUs: "Kontaktieren Sie uns",
+      contactHeading: "Lassen Sie uns die",
+      contactHeadingAccent: "Zukunft",
+      contactHeadingEnd: "gemeinsam gestalten.",
+      contactDesc: "Bereit, Ihre Fertigung auf die nächste Stufe zu heben? Unser Ingenieurteam steht bereit, um Ihre Präzisionsanforderungen zu besprechen und ein individuelles Angebot zu erstellen.",
+      inquiryForm: "Anfrage-Formular",
+      nameLabel: "Name",
+      namePlaceholder: "Ihr Name",
+      contactNoLabel: "Kontakt-Nr.",
+      contactNoPlaceholder: "Kontaktnummer",
+      emailLabel: "E-Mail",
+      emailPlaceholder: "E-Mail-Adresse",
+      messageLabel: "Nachricht",
+      messagePlaceholder: "Wie können wir Ihnen helfen?",
+      privacyNote: "Mit dem Klick auf Absenden stimmen Sie unserer Datenschutzrichtlinie und den Nutzungsbedingungen zu.",
+      successMsg: "Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet.",
+      errorMsg: "Hoppla! Etwas ist schiefgelaufen.",
+      submitBtn: "Anfrage absenden",
+      sendingBtn: "Wird gesendet...",
+      // Footer
+      footerDesc: "Pioniere in der Entwicklung und Fertigung von Präzisionstechnik-Komponenten.",
+      quickLinks: "Schnellzugriff",
+      getInTouch: "Kontakt aufnehmen",
+      businessStrength: "Geschäft & Stärken",
+      equipment: "Ausrüstung",
+      workingHours: "Mo bis Sa 09:00 bis 18:00",
+      address: "95/1 Ekant Plaza, Landge Nagar, Bhosari, Pune - 411039. Maharashtra (INDIEN).",
+      copyright: "D.K. Techno Industries. Alle Rechte vorbehalten."
     }
   };
 
@@ -382,7 +615,11 @@ function App() {
   };
 
   const toggleLang = () => {
-    setLang(prev => prev === 'en' ? 'de' : 'en');
+    setLang(prev => {
+      const nextLanguage = prev === 'en' ? 'de' : 'en';
+      localStorage.setItem('language', nextLanguage);
+      return nextLanguage;
+    });
   };
 
   const handleFormSubmit = async (e) => {
@@ -390,8 +627,18 @@ function App() {
     setFormStatus('Submitting...');
 
     const formData = new FormData(e.target);
-    // Use environment variable for the Web3Forms Access Key
-    formData.append("access_key", import.meta.env.VITE_WEB3FORMS_KEY || "YOUR_WEB3FORMS_ACCESS_KEY_HERE");
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
+    if (!accessKey) {
+      console.error('Missing VITE_WEB3FORMS_KEY configuration.');
+      setFormStatus('Error');
+      return;
+    }
+
+    formData.append("access_key", accessKey);
+    // The Web3Forms key must be created and verified for this recipient inbox.
+    formData.append("to", "admin@dktechnoindustries.com");
+    formData.append("subject", "New Inquiry from D.K. Techno Industries Website");
+    formData.append("from_name", "D.K. Techno Industries Website");
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -404,8 +651,11 @@ function App() {
         setFormStatus('Success');
         e.target.reset();
         // Reset file input label
-        const fileLabel = e.target.querySelector('input[type="file"]').parentElement.nextSibling;
-        if (fileLabel) fileLabel.innerText = "No file chosen";
+        const fileInput = e.target.querySelector('input[type="file"]');
+        if (fileInput) {
+          const fileLabel = fileInput.parentElement.nextSibling;
+          if (fileLabel) fileLabel.innerText = "No file chosen";
+        }
       } else {
         setFormStatus('Error');
       }
@@ -483,9 +733,10 @@ function App() {
                 cursor: 'pointer',
                 marginLeft: '0.5rem'
               }}
-              title={`Switch to ${lang === 'en' ? 'German' : 'English'}`}
+              title={`Switch to ${lang === 'en' ? 'Deutsch' : 'English'}`}
+              aria-label={`Switch to ${lang === 'en' ? 'Deutsch' : 'English'}`}
             >
-              {lang === 'en' ? 'DE' : 'EN'}
+              {lang === 'en' ? 'Deutsch' : 'English'}
             </button>
             <button
               onClick={toggleTheme}
@@ -511,6 +762,8 @@ function App() {
               cursor: 'pointer',
               marginRight: '0.5rem'
             }}
+            title={`Switch to ${lang === 'en' ? 'Deutsch' : 'English'}`}
+            aria-label={`Switch to ${lang === 'en' ? 'Deutsch' : 'English'}`}
           >
             {lang === 'en' ? 'DE' : 'EN'}
           </button>
@@ -543,7 +796,7 @@ function App() {
       </div>
 
       {/* Hero Section */}
-      <section id="home" className="hero" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?q=80&w=2560&auto=format&fit=crop)' }}>
+      <section id="home" className="hero" style={{ backgroundImage: 'url(/images/homepage-hero.webp)' }}>
         <div className="container">
           <div className="hero-content">
             <div className="badge animate-fade-in">Est. 2011</div>
@@ -573,28 +826,28 @@ function App() {
               <div style={{ fontSize: '3.5rem', fontWeight: 'bold', color: 'var(--text-primary)', lineHeight: '1' }}>
                 <AnimatedCounter target={yearsOfExcellence} suffix="+" />
               </div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginTop: '0.5rem', fontWeight: '500' }}>Years of Excellence</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginTop: '0.5rem', fontWeight: '500' }}>{t.yearsOfExcellence}</div>
             </div>
             <div style={{ width: '1px', background: 'var(--border-glass)' }}></div>
             <div style={{ flex: '1', minWidth: '200px' }}>
               <div style={{ fontSize: '3.5rem', fontWeight: 'bold', color: 'var(--text-primary)', lineHeight: '1' }}>
                 <AnimatedCounter target={25} suffix="+" />
               </div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginTop: '0.5rem', fontWeight: '500' }}>Skilled Employees</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginTop: '0.5rem', fontWeight: '500' }}>{t.skilledEmployees}</div>
             </div>
             <div style={{ width: '1px', background: 'var(--border-glass)' }}></div>
             <div style={{ flex: '1', minWidth: '200px' }}>
               <div style={{ fontSize: '3.5rem', fontWeight: 'bold', color: 'var(--text-primary)', lineHeight: '1' }}>
                 <AnimatedCounter target={950} suffix="+" />
               </div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginTop: '0.5rem', fontWeight: '500' }}>Projects Completed</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginTop: '0.5rem', fontWeight: '500' }}>{t.projectsCompleted}</div>
             </div>
             <div style={{ width: '1px', background: 'var(--border-glass)' }}></div>
             <div style={{ flex: '1', minWidth: '200px' }}>
               <div style={{ fontSize: '3.5rem', fontWeight: 'bold', color: 'var(--text-primary)', lineHeight: '1' }}>
                 <AnimatedCounter target={100} suffix="%" />
               </div>
-              <div style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginTop: '0.5rem', fontWeight: '500' }}>Satisfied Customers</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginTop: '0.5rem', fontWeight: '500' }}>{t.satisfiedCustomers}</div>
             </div>
           </div>
         </div>
@@ -605,27 +858,27 @@ function App() {
         <div className="container">
           <div className="grid">
             <div className="glass-panel reveal fade-left">
-              <h2 className="section-title">About Us</h2>
+              <h2 className="section-title">{t.aboutTitle}</h2>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-                <span className="badge">EST. 2011</span>
+                <span className="badge">{t.est}</span>
               </div>
-              <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: 'var(--brand-cyan)' }}>Excellence in Precision Machining & Fabrication</h3>
+              <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: 'var(--brand-cyan)' }}>{t.aboutSubheading}</h3>
               <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', lineHeight: '1.8', fontSize: '1.05rem' }}>
-                Specializing in precision machining of bar, forging, casting, press components, and sheet metal parts. Delivering uncompromised quality through state-of-the-art technology.
+                {t.aboutDesc}
               </p>
             </div>
 
             <div className="reveal fade-right">
               <div className="stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', height: '100%' }}>
                 <div className="glass-panel stat-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                  <h4 style={{ color: 'var(--text-primary)', marginBottom: '0.5rem' }}>Founded by</h4>
-                  <p style={{ color: 'var(--text-secondary)' }}><strong style={{ color: 'var(--brand-cyan)' }}>Mrs. Kanta Eknath Gaikwad</strong>, D.K. Techno Industries has grown into a trusted name in precision engineering.</p>
+                  <h4 style={{ color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{t.foundedBy}</h4>
+                  <p style={{ color: 'var(--text-secondary)' }}><strong style={{ color: 'var(--brand-cyan)' }}>Mrs. Kanta Eknath Gaikwad</strong>{t.foundedByDesc}</p>
                 </div>
                 <div className="glass-panel stat-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
                   <div style={{ fontSize: '3rem', fontWeight: 'bold', color: 'var(--text-primary)' }}>
                     <AnimatedCounter target={100} suffix="%" />
                   </div>
-                  <div style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginTop: '0.5rem', fontWeight: '500' }}>Satisfied Customers</div>
+                  <div style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginTop: '0.5rem', fontWeight: '500' }}>{t.satisfiedCustomers}</div>
                 </div>
               </div>
             </div>
@@ -637,9 +890,9 @@ function App() {
       <section id="strength" className="section" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1613665813446-82a78c468a1d?q=80&w=2560&auto=format&fit=crop)' }}>
         <div className="container">
           <div className="section-header reveal">
-            <h2 className="section-title">Strength</h2>
+            <h2 className="section-title">{t.strengthTitle}</h2>
             <p className="section-subtitle">
-              Comprehensive manufacturing processes equipped with advanced machinery to meet exact client specifications.
+              {t.strengthSubtitle}
             </p>
           </div>
 
@@ -648,25 +901,25 @@ function App() {
             <div className="glass-panel reveal" style={{ padding: '2rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
                 <Factory size={28} className="brand-accent" />
-                <h3 style={{ fontSize: '1.5rem', margin: 0, color: 'var(--text-primary)' }}>Machining & Fabrication</h3>
+                <h3 style={{ fontSize: '1.5rem', margin: 0, color: 'var(--text-primary)' }}>{t.machiningFab}</h3>
               </div>
               <ul className="spec-list" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Manufacturing Business Processes</span></li>
-                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Machined Components</span></li>
-                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Bar, Forging, Casting & Press Components</span></li>
-                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Sheet Metal Parts & Fabricated Assemblies</span></li>
+                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem1}</span></li>
+                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem2}</span></li>
+                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem3}</span></li>
+                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem4}</span></li>
               </ul>
             </div>
 
             <div className="glass-panel" style={{ padding: '2rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
                 <ShieldCheck size={28} className="brand-accent" />
-                <h3 style={{ fontSize: '1.5rem', margin: 0, color: 'var(--text-primary)' }}>Specialized Processes & Support</h3>
+                <h3 style={{ fontSize: '1.5rem', margin: 0, color: 'var(--text-primary)' }}>{t.specializedProcesses}</h3>
               </div>
               <ul className="spec-list" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Welding Assembly, Traub, Drill & Cutting Processes</span></li>
-                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>CMM Inspection & NABL Calibration Labs</span></li>
-                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Material Test & Mill TC Reporting</span></li>
+                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem5}</span></li>
+                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem6}</span></li>
+                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem7}</span></li>
               </ul>
             </div>
           </div>
@@ -675,16 +928,16 @@ function App() {
           <div className="mobile-only glass-panel reveal" style={{ padding: '2rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
               <Factory size={28} className="brand-accent" />
-              <h3 style={{ fontSize: '1.5rem', margin: 0, color: 'var(--text-primary)' }}>Comprehensive Manufacturing</h3>
+              <h3 style={{ fontSize: '1.5rem', margin: 0, color: 'var(--text-primary)' }}>{t.comprehensiveManufacturing}</h3>
             </div>
             <ul className="spec-list" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Manufacturing Business Processes</span></li>
-              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Machined Components</span></li>
-              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Bar, Forging, Casting & Press Components</span></li>
-              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Sheet Metal Parts & Fabricated Assemblies</span></li>
-              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Welding Assembly, Traub, Drill & Cutting Processes</span></li>
-              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>CMM Inspection & NABL Calibration Labs</span></li>
-              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>Material Test & Mill TC Reporting</span></li>
+              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem1}</span></li>
+              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem2}</span></li>
+              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem3}</span></li>
+              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem4}</span></li>
+              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem5}</span></li>
+              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem6}</span></li>
+              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem7}</span></li>
             </ul>
           </div>
         </div>
@@ -694,42 +947,42 @@ function App() {
       <section id="products" className="section" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2560&auto=format&fit=crop)' }}>
         <div className="container">
           <div className="section-header" style={{ marginBottom: '3rem' }}>
-            <h2 className="section-title">Our Products & Services</h2>
+            <h2 className="section-title">{t.productsTitle}</h2>
             <p className="section-subtitle">
-              Comprehensive machinery strength and precision-engineered products.
+              {t.productsSubtitle}
             </p>
           </div>
 
           <div className="glass-panel" style={{ padding: '2rem', marginBottom: '3rem', overflow: 'visible' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
               <Cpu size={28} className="brand-accent" />
-              <h3 style={{ fontSize: '1.5rem', margin: 0, color: 'var(--text-primary)' }}>Machinery Strength</h3>
+              <h3 style={{ fontSize: '1.5rem', margin: 0, color: 'var(--text-primary)' }}>{t.machineryStrength}</h3>
             </div>
 
             <VerticalTabs 
               items={[
-                { name: "VMC 4th & 5th Axis", desc: "Equipped with high-precision 4th and 5th axis rotary tables for complex multi-sided machining of aerospace, automotive, and medical components.", img: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=1200&auto=format&fit=crop" },
-                { name: "CNC Turning", desc: "High-speed precision CNC turning centers capable of maintaining tolerances up to 5 microns for critical shafts and bushings.", img: "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?q=80&w=1200&auto=format&fit=crop" },
-                { name: "CNC 5th Axis", desc: "Advanced 5-axis CNC machining centers for producing complex geometries, contoured surfaces, and undercuts in a single setup.", img: "https://images.unsplash.com/photo-1565153158-ebc3587e5967?q=80&w=1200&auto=format&fit=crop" },
-                { name: "M1TR Machine", desc: "Versatile tool-room milling machines for specialized prototype development, fixture manufacturing, and precision secondary operations.", img: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=1200&auto=format&fit=crop" },
-                { name: "Centerless Grinding", desc: "Specialized grinding services for high-volume cylindrical components, ensuring perfect roundness and superior surface finishes.", img: "/images/centerless-grinding.jpg" },
-                { name: "Automatic Band Saw Machine", desc: "Fully automatic band saw cutting machines for precise, rapid, and consistent sizing of raw material stock with minimal material waste.", img: "/images/band-saw-cutting.jpg" },
-                { name: "CO2 Welding", desc: "Industrial-grade CO2 (MIG) welding stations ensuring strong, deep-penetrating, and clean welds for heavy structural fabrication and intricate assembly work.", img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1200&auto=format&fit=crop" }
+                { name: t.vmc45Name, desc: t.vmc45Desc, img: "/images/vmc-machining.webp" },
+                { name: t.cncTurningName, desc: t.cncTurningDesc, img: "/images/cnc-turning.webp" },
+                { name: t.cnc5Name, desc: t.cnc5Desc, img: "/images/5-axis-machining.webp" },
+                { name: t.m1trName, desc: t.m1trDesc, img: "/images/toolroom-milling.webp" },
+                { name: t.centerlessName, desc: t.centerlessDesc, img: "/images/centerless-grinding.webp" },
+                { name: t.bandSawName, desc: t.bandSawDesc, img: "/images/automatic-band-saw.webp" },
+                { name: t.co2Name, desc: t.co2Desc, img: "/images/co2-welding.webp" }
               ]}
             />
           </div>
 
-          <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: 'var(--text-primary)', textAlign: 'center' }}>Featured Products</h3>
+          <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: 'var(--text-primary)', textAlign: 'center' }}>{t.featuredProducts}</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>
             {[
-              { name: "Precision Machined Components", desc: "Custom CNC machined parts crafted to exact dimensional tolerances for critical engineering applications.", img: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=1200&auto=format&fit=crop" },
-              { name: "Custom Forged Parts", desc: "High-strength forged metal components designed to withstand intense mechanical stress.", img: "/images/custom_forged_parts.png" },
-              { name: "Fabricated Assemblies", desc: "Complete structural assemblies fabricated and welded to precise blueprint specifications.", img: "/images/Fabricated-Assemblies.jpg" },
-              { name: "Heavy Duty Brackets", desc: "Durable and reliable brackets engineered for heavy industrial machinery.", img: "/images/heavy-duty-brackets.jpg" },
-              { name: "Hydraulic Fittings", desc: "Leak-proof custom hydraulic fittings manufactured with exacting thread tolerances.", img: "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?q=80&w=1200&auto=format&fit=crop" },
-              { name: "Cast Machine Bases", desc: "Solid cast foundations providing stability and vibration damping for large equipment.", img: "https://images.unsplash.com/photo-1581092162384-8987c1d64718?q=80&w=1200&auto=format&fit=crop" },
-              { name: "Welded Structures", desc: "Complex multi-piece welded structures for robust industrial load-bearing applications.", img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1200&auto=format&fit=crop" },
-              { name: "Custom Solutions", desc: "Bespoke products engineered and manufactured entirely based on specific customer requirements and blueprints.", img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop" }
+              { name: t.precisionMachinedName, desc: t.precisionMachinedDesc, img: "/images/precision-machined-components.webp" },
+              { name: t.customForgedName, desc: t.customForgedDesc, img: "/images/forged-parts.webp" },
+              { name: t.fabricatedAssembliesName, desc: t.fabricatedAssembliesDesc, img: "/images/fabricated-assemblies.webp" },
+              { name: t.sheetMetalPressingsName, desc: t.sheetMetalPressingsDesc, img: "/images/sheet-metal-pressings.webp" },
+              { name: t.hydraulicFittingsName, desc: t.hydraulicFittingsDesc, img: "/images/hydraulic-fittings.webp" },
+              { name: t.heavyDutyBracketsName, desc: t.heavyDutyBracketsDesc, img: "/images/heavy-duty-brackets.webp" },
+              { name: t.castMachineBasesName, desc: t.castMachineBasesDesc, img: "/images/cast-machine-bases.webp" },
+              { name: t.customSolutionsName, desc: t.customSolutionsDesc, img: "/images/custom-engineered-solutions.webp" }
             ].map((product, index, array) => (
               <div
                 key={index}
@@ -753,14 +1006,14 @@ function App() {
           </div>
           <div className="mobile-only swipe-indicator">
             <span className="swipe-indicator-arrow"><ChevronLeft size={16} /></span>
-            Swipe to explore
+            {t.swipeToExplore}
             <span className="swipe-indicator-arrow"><ChevronRight size={16} /></span>
           </div>
         </div>
       </section>
 
       {/* Quality Management Section */}
-      <section id="quality" className="section" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=2560&auto=format&fit=crop)' }}>
+      <section id="quality" className="section" style={{ backgroundImage: 'url(/images/quality-inspection-cmm.webp)' }}>
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">Quality Management Principles</h2>
@@ -914,13 +1167,13 @@ function App() {
             <div className="reveal">
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
                 <div style={{ width: '50px', height: '2px', background: 'var(--brand-cyan)' }}></div>
-                <span style={{ color: 'var(--brand-cyan)', fontWeight: '700', letterSpacing: '2px', textTransform: 'uppercase', fontSize: '0.9rem' }}>Connect With Us</span>
+                <span style={{ color: 'var(--brand-cyan)', fontWeight: '700', letterSpacing: '2px', textTransform: 'uppercase', fontSize: '0.9rem' }}>{t.connectWithUs}</span>
               </div>
               <h2 style={{ fontSize: '3.5rem', color: 'var(--text-primary)', marginBottom: '1.5rem', lineHeight: '1.1' }}>
-                Let's Build the <span className="brand-accent">Future</span> Together.
+                {t.contactHeading} <span className="brand-accent">{t.contactHeadingAccent}</span> {t.contactHeadingEnd}
               </h2>
               <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: '1.6', marginBottom: '1rem', maxWidth: '500px' }}>
-                Ready to take your manufacturing to the next level? Our engineering team is standing by to discuss your precision requirements and provide a custom quote.
+                {t.contactDesc}
               </p>
             </div>
 
@@ -931,54 +1184,54 @@ function App() {
               border: '1px solid var(--border-glass)',
               width: '100%'
             }}>
-              <h3 style={{ fontSize: '1.8rem', margin: 0, marginBottom: '2rem', color: 'var(--text-primary)' }}>Inquiry Form</h3>
+              <h3 style={{ fontSize: '1.8rem', margin: 0, marginBottom: '2rem', color: 'var(--text-primary)' }}>{t.inquiryForm}</h3>
               <form onSubmit={handleFormSubmit}>
                 <div className="form-group">
-                  <label className="form-label">Name</label>
+                  <label className="form-label">{t.nameLabel}</label>
                   <div style={{ position: 'relative' }}>
                     <User size={16} style={{ position: 'absolute', top: '50%', left: '0.85rem', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.4)', pointerEvents: 'none', zIndex: 1 }} />
-                    <input type="text" name="name" required className="form-control" style={{ paddingLeft: '2.5rem' }} placeholder="Your Name" />
+                    <input type="text" name="name" required className="form-control" style={{ paddingLeft: '2.5rem' }} placeholder={t.namePlaceholder} />
                   </div>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Contact no.</label>
+                  <label className="form-label">{t.contactNoLabel}</label>
                   <div style={{ position: 'relative' }}>
                     <Phone size={16} style={{ position: 'absolute', top: '50%', left: '0.85rem', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.4)', pointerEvents: 'none', zIndex: 1 }} />
-                    <input type="tel" name="phone" required className="form-control" style={{ paddingLeft: '2.5rem' }} placeholder="Contact No." />
+                    <input type="tel" name="phone" required className="form-control" style={{ paddingLeft: '2.5rem' }} placeholder={t.contactNoPlaceholder} />
                   </div>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Email</label>
+                  <label className="form-label">{t.emailLabel}</label>
                   <div style={{ position: 'relative' }}>
                     <Mail size={16} style={{ position: 'absolute', top: '50%', left: '0.85rem', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.4)', pointerEvents: 'none', zIndex: 1 }} />
-                    <input type="email" name="email" required className="form-control" style={{ paddingLeft: '2.5rem' }} placeholder="Email Address" />
+                    <input type="email" name="email" required className="form-control" style={{ paddingLeft: '2.5rem' }} placeholder={t.emailPlaceholder} />
                   </div>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Message</label>
-                  <textarea name="message" required className="form-control" style={{ minHeight: '120px' }} placeholder="How can we help you?"></textarea>
+                  <label className="form-label">{t.messageLabel}</label>
+                  <textarea name="message" required className="form-control" style={{ minHeight: '120px' }} placeholder={t.messagePlaceholder}></textarea>
                 </div>
 
                 <div style={{ marginBottom: '1.5rem' }}>
                   <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: '1.4', margin: 0 }}>
-                    By clicking submit, you agree to our privacy policy and terms.
+                    {t.privacyNote}
                   </p>
                 </div>
 
                 {formStatus === 'Success' && (
                   <div className="animate-fade-in" style={{ padding: '0.75rem', background: 'rgba(0, 255, 136, 0.1)', border: '1px solid rgba(0, 255, 136, 0.3)', color: '#00ff88', borderRadius: '8px', marginBottom: '1rem', textAlign: 'center', fontSize: '0.9rem' }}>
-                    Thank you! Your message has been sent successfully.
+                    {t.successMsg}
                   </div>
                 )}
 
                 {formStatus === 'Error' && (
                   <div className="animate-fade-in" style={{ padding: '0.75rem', background: 'rgba(255, 0, 0, 0.1)', border: '1px solid rgba(255, 0, 0, 0.3)', color: '#ff4444', borderRadius: '8px', marginBottom: '1rem', textAlign: 'center', fontSize: '0.9rem' }}>
-                    Oops! Something went wrong.
+                    {t.errorMsg}
                   </div>
                 )}
 
                 <button type="submit" disabled={formStatus === 'Submitting...'} className="btn btn-primary" style={{ width: '100%', padding: '0.75rem', fontSize: '1rem' }}>
-                  {formStatus === 'Submitting...' ? 'Sending...' : 'Submit Inquiry'}
+                  {formStatus === 'Submitting...' ? t.sendingBtn : t.submitBtn}
                 </button>
               </form>
             </div>

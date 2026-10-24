@@ -53,7 +53,7 @@ A high-performance, premium industrial web application built for **D.K. Techno I
    ```
 
 3. **Set up Environment Variables:**
-   Create a `.env` file in the root directory and add your Web3Forms key:
+   Create a `.env` file in the root directory and add a Web3Forms key verified for `admin@dktechnoindustries.com`:
    ```env
    VITE_WEB3FORMS_KEY=your_key_here
    ```
