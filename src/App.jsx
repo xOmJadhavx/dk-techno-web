@@ -197,9 +197,15 @@ function App() {
       satisfiedCustomers: "Satisfied Customers",
       // About Section
       aboutTitle: "About Us",
+      aboutCompany: "D. K. Techno Industries",
+      aboutTagline: "Precision Engineering. Quality Manufacturing. Trusted Partnerships.",
       est: "EST. 2011",
-      aboutSubheading: "Excellence in Precision Machining & Fabrication",
-      aboutDesc: "Specializing in precision machining of bar, forging, casting, press components, and sheet metal parts. Delivering uncompromised quality through state-of-the-art technology.",
+      aboutP1: "Established in 2011, D. K. Techno Industries is a precision manufacturing company specialising in CNC machining, component manufacturing, sheet-metal parts and fabricated assemblies. We bring together machining expertise, versatile manufacturing capabilities and an in-house tool room to support component design, tooling and development.",
+      aboutP2: "Our capabilities include precision machining of bar stock, forgings, castings and press components, supported by CNC turning centres, VMC machining, milling, drilling, Traub turning, cutting, centreless grinding and CO₂ welding. This range of processes enables us to manufacture a diverse range of engineered components and fabricated parts for industrial applications.",
+      aboutP3: "Quality is central to our manufacturing approach. We use inspection and testing processes to support product quality, with access to CMM inspection, calibration through NABL-approved laboratories, material test reports and mill test certificates through our supplier network, as required.",
+      aboutP4: "At D. K. Techno Industries, we focus on building long-term customer relationships through manufacturing expertise, consistent quality and a commitment to meeting industrial requirements. Our experience and manufacturing infrastructure provide a foundation for supporting customer needs across precision-machined components and fabricated products.",
+      aboutCommitmentLabel: "Our commitment",
+      aboutCommitmentText: "To deliver precision-engineered components through dependable manufacturing processes, quality-focused execution and continuous improvement.",
       foundedBy: "Founded by",
       foundedByDesc: ", D.K. Techno Industries has grown into a trusted name in precision engineering.",
       // Strength Section
@@ -212,6 +218,7 @@ function App() {
       strengthItem2: "Machined Components",
       strengthItem3: "Bar, Forging, Casting & Press Components",
       strengthItem4: "Sheet Metal Parts & Fabricated Assemblies",
+      specializedItem1: "CNC Turning Centres & 4-Axis and 5-Axis Vertical Machining Centres (VMCs)",
       strengthItem5: "Welding Assembly, Traub, Drill & Cutting Processes",
       strengthItem6: "CMM Inspection & NABL Calibration Labs",
       strengthItem7: "Material Test & Mill TC Reporting",
@@ -303,7 +310,7 @@ function App() {
       getInTouch: "Get In Touch",
       businessStrength: "Business & Strength",
       equipment: "Equipment",
-      workingHours: "Mon to Sat 09:00 to 18:00",
+      workingHours: "Mon to Sun 24 Hours Open",
       address: "95/1 Ekant Plaza, Landge Nagar, Bhosari, Pune - 411039. Maharashtra (INDIA).",
       copyright: "D.K. Techno Industries. All rights reserved."
     },
@@ -326,9 +333,15 @@ function App() {
       satisfiedCustomers: "Zufriedene Kunden",
       // About Section
       aboutTitle: "Über uns",
+      aboutCompany: "D. K. Techno Industries",
+      aboutTagline: "Präzisionstechnik. Qualitätsfertigung. Verlässliche Partnerschaften.",
       est: "GEGR. 2011",
-      aboutSubheading: "Exzellenz in Präzisionsfertigung & Bearbeitung",
-      aboutDesc: "Spezialisiert auf Präzisionsbearbeitung von Stangen-, Schmiede-, Guss-, Stanzteilen und Blechkomponenten. Wir liefern kompromisslose Qualität durch modernste Technologie.",
+      aboutP1: "D. K. Techno Industries wurde 2011 gegründet und ist ein Präzisionsfertigungsunternehmen, das auf CNC-Bearbeitung, Komponentenfertigung, Blechteile und gefertigte Baugruppen spezialisiert ist. Wir verbinden Zerspanungskompetenz, vielseitige Fertigungskapazitäten und einen internen Werkzeugbau zur Unterstützung von Bauteildesign, Werkzeugen und Entwicklung.",
+      aboutP2: "Unsere Fähigkeiten umfassen die Präzisionsbearbeitung von Stangenmaterial, Schmiedeteilen, Gussteilen und Pressteilen, unterstützt durch CNC-Drehzentren, VMC-Bearbeitung, Fräsen, Bohren, Traub-Drehen, Trennen, spitzenloses Schleifen und CO₂-Schweißen. Dieses Verfahrensspektrum ermöglicht uns die Fertigung vielfältiger technischer Komponenten und Baugruppen für industrielle Anwendungen.",
+      aboutP3: "Qualität steht im Mittelpunkt unseres Fertigungsansatzes. Wir setzen Prüf- und Testverfahren zur Sicherung der Produktqualität ein, einschließlich KMM-Prüfung, Kalibrierung durch NABL-zugelassene Labore, Materialprüfberichte und Werksprüfzeugnisse über unser Lieferantennetzwerk nach Bedarf.",
+      aboutP4: "Bei D. K. Techno Industries konzentrieren wir uns auf den Aufbau langfristiger Kundenbeziehungen durch Fertigungskompetenz, gleichbleibende Qualität und das Engagement für industrielle Anforderungen. Unsere Erfahrung und Fertigungsinfrastruktur bilden das Fundament zur Unterstützung der Kundenanforderungen für präzisionsgefertigte Komponenten und Baugruppen.",
+      aboutCommitmentLabel: "Unser Versprechen",
+      aboutCommitmentText: "Präzisionsgefertigte Komponenten durch zuverlässige Fertigungsprozesse, qualitätsorientierte Ausführung und kontinuierliche Verbesserung zu liefern.",
       foundedBy: "Gegründet von",
       foundedByDesc: ", hat sich D.K. Techno Industries zu einem vertrauenswürdigen Namen in der Präzisionstechnik entwickelt.",
       // Strength Section
@@ -341,6 +354,7 @@ function App() {
       strengthItem2: "Bearbeitete Komponenten",
       strengthItem3: "Stangen-, Schmiede-, Guss- & Presskomponenten",
       strengthItem4: "Blechteile & gefertigte Baugruppen",
+      specializedItem1: "CNC-Drehzentren & 4-Achsen- und 5-Achsen-Vertikal-Bearbeitungszentren (VMCs)",
       strengthItem5: "Schweißmontage, Drehautomaten, Bohr- & Schneidprozesse",
       strengthItem6: "KMM-Inspektion & NABL-Kalibrierlabore",
       strengthItem7: "Materialprüfung & Werk-TC-Berichterstattung",
@@ -432,7 +446,7 @@ function App() {
       getInTouch: "Kontakt aufnehmen",
       businessStrength: "Geschäft & Stärken",
       equipment: "Ausrüstung",
-      workingHours: "Mo bis Sa 09:00 bis 18:00",
+      workingHours: "Mo bis So 24 Stunden geöffnet",
       address: "95/1 Ekant Plaza, Landge Nagar, Bhosari, Pune - 411039. Maharashtra (INDIEN).",
       copyright: "D.K. Techno Industries. Alle Rechte vorbehalten."
     }
@@ -856,20 +870,32 @@ function App() {
       {/* About Section */}
       <section id="about" className="section" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1565153158-ebc3587e5967?q=80&w=2560&auto=format&fit=crop)' }}>
         <div className="container">
-          <div className="grid">
-            <div className="glass-panel reveal fade-left">
-              <h2 className="section-title">{t.aboutTitle}</h2>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-                <span className="badge">{t.est}</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            <div className="glass-panel reveal fade-left" style={{ padding: '2.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
+                <h2 className="section-title" style={{ margin: 0 }}>{t.aboutTitle}</h2>
+                <span className="badge" style={{ margin: 0 }}>{t.est}</span>
               </div>
-              <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: 'var(--brand-cyan)' }}>{t.aboutSubheading}</h3>
-              <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', lineHeight: '1.8', fontSize: '1.05rem' }}>
-                {t.aboutDesc}
+              <h3 style={{ fontSize: '1.8rem', marginTop: '0.25rem', marginBottom: '0.5rem', color: 'var(--brand-cyan)' }}>{t.aboutCompany}</h3>
+              <p style={{ fontSize: '1.15rem', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '1.75rem', letterSpacing: '0.5px' }}>
+                {t.aboutTagline}
               </p>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', color: 'var(--text-secondary)', lineHeight: '1.8', fontSize: '1.05rem' }}>
+                <p>{t.aboutP1}</p>
+                <p>{t.aboutP2}</p>
+                <p>{t.aboutP3}</p>
+                <p>{t.aboutP4}</p>
+              </div>
+
+              <div style={{ marginTop: '2rem', padding: '1.25rem 1.5rem', background: 'rgba(0, 180, 216, 0.08)', borderLeft: '4px solid var(--brand-cyan)', borderRadius: '8px' }}>
+                <strong style={{ color: 'var(--brand-cyan)', fontSize: '1.05rem', display: 'inline' }}>{t.aboutCommitmentLabel}: </strong>
+                <span style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: '1.7' }}>{t.aboutCommitmentText}</span>
+              </div>
             </div>
 
             <div className="reveal fade-right">
-              <div className="stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', height: '100%' }}>
+              <div className="stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
                 <div className="glass-panel stat-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                   <h4 style={{ color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{t.foundedBy}</h4>
                   <p style={{ color: 'var(--text-secondary)' }}><strong style={{ color: 'var(--brand-cyan)' }}>Mrs. Kanta Eknath Gaikwad</strong>{t.foundedByDesc}</p>
@@ -917,6 +943,7 @@ function App() {
                 <h3 style={{ fontSize: '1.5rem', margin: 0, color: 'var(--text-primary)' }}>{t.specializedProcesses}</h3>
               </div>
               <ul className="spec-list" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.specializedItem1}</span></li>
                 <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem5}</span></li>
                 <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem6}</span></li>
                 <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem7}</span></li>
@@ -935,6 +962,7 @@ function App() {
               <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem2}</span></li>
               <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem3}</span></li>
               <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem4}</span></li>
+              <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.specializedItem1}</span></li>
               <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem5}</span></li>
               <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem6}</span></li>
               <li style={{ alignItems: 'flex-start' }}><CheckCircle2 size={18} className="brand-accent" style={{ marginTop: '4px', flexShrink: 0 }} /> <span style={{ color: 'var(--text-secondary)' }}>{t.strengthItem7}</span></li>
@@ -1264,7 +1292,7 @@ function App() {
             </div>
 
             <div className="footer-col">
-              <h4 style={{ fontSize: '1.5rem', color: 'var(--text-primary)', marginBottom: '1.5rem' }}>Get In Touch</h4>
+              <h4 style={{ fontSize: '1.5rem', color: 'var(--text-primary)', marginBottom: '1.5rem' }}>{t.getInTouch}</h4>
               <ul className="footer-links">
                 <li style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
                   <Phone size={20} style={{ color: 'var(--text-secondary)' }} />
@@ -1276,7 +1304,7 @@ function App() {
                 </li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
                   <Clock size={20} style={{ color: 'var(--text-secondary)' }} />
-                  <span style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>Mon to Sat 09:00 to 18:00</span>
+                  <span style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>{t.workingHours}</span>
                 </li>
                 <li className="address-item">
                   <div className="address-text-row">
